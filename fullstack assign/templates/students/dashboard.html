@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | University Exam Portal{% endblock %}
+
+{% block extra_styles %}
+<style>
+    /* Page sub-header */
+    .page-subheader {
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        padding: 0.75rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .breadcrumb {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+    }
+    .breadcrumb span { color: var(--text-secondary); font-weight: 500; }
+
+    /* Welcome banner */
+    .welcome-banner {
+        background: var(--navy);
+        color: #fff;
+        border-radius: var(--radius);
+        padding: 1.5rem 2rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .welcome-banner h1 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+    .welcome-banner p {
+        font-size: 0.82rem;
+        opacity: 0.75;
+    }
+    .banner-actions {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+    }
+    .btn-banner-primary {
+        background: #fff;
+        color: var(--navy);
+        border: 1px solid rgba(255,255,255,0.5);
+        padding: 0.45rem 1.1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        transition: background 0.15s;
+    }
+    .btn-banner-primary:hover { background: #f0f4ff; }
+    .btn-banner-danger {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.35);
+        padding: 0.45rem 1.1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.82rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        transition: background 0.15s;
+    }
+    .btn-banner-danger:hover { background: rgba(255,255,255,0.1); }
+
+    /* Stat cards */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .stat-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .stat-icon-box {
+        width: 42px;
+        height: 42px;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+    .stat-icon-blue  { background: var(--primary-light); }
+    .stat-icon-navy  { background: #e8edf7; }
+    .stat-icon-green { background: var(--success-light); }
+    .stat-label {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.15rem;
+    }
+    .stat-value {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1;
+    }
+    .stat-value-sm {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    /* Section heading */
+    .section-heading {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* Table */
+    .table-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.84rem;
+    }
+    thead th {
+        background: var(--bg-muted);
+        padding: 0.7rem 1.1rem;
+        text-align: left;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-secondary);
+        border-bottom: 1px solid var(--border);
+    }
+    tbody td {
+        padding: 0.75rem 1.1rem;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-muted); }
+    .serial-no { color: var(--text-muted); font-size: 0.78rem; }
+    .name-cell { font-weight: 600; color: var(--text); }
+    .date-cell { color: var(--text-muted); font-size: 0.78rem; }
+
+    /* Empty state */
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        color: var(--text-muted);
+    }
+    .empty-state-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.75rem;
+        opacity: 0.5;
+    }
+    .empty-state p {
+        font-size: 0.88rem;
+        margin-bottom: 1.25rem;
+        color: var(--text-secondary);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Sub-header breadcrumb -->
+<div class="page-subheader">
+    <div class="breadcrumb">Home &rsaquo; <span>Student Dashboard</span></div>
+    <div style="font-size:0.75rem; color:var(--text-muted);">Academic Year: 2024–2025</div>
+</div>
+
+<div class="page-wrapper">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+        <div>
+            <h1>Welcome, {{ user.get_full_name|default:user.username }}</h1>
+            <p>You are logged in to the University Examination Portal. Fill and submit your exam form below.</p>
+        </div>
+        <div class="banner-actions">
+            <a href="{% url 'exam_form' %}" class="btn-banner-primary" id="dashboard-fill-form-btn">+ Fill Exam Form</a>
+            <a href="{% url 'logout' %}" class="btn-banner-danger" id="dashboard-logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon-box stat-icon-blue">&#128221;</div>
+            <div>
+                <div class="stat-label">Total Submissions</div>
+                <div class="stat-value">{{ submission_count }}</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon-box stat-icon-navy">&#127891;</div>
+            <div>
+                <div class="stat-label">Student ID</div>
+                <div class="stat-value-sm">{{ user.username }}</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon-box stat-icon-green">&#128197;</div>
+            <div>
+                <div class="stat-label">Registered Since</div>
+                <div class="stat-value-sm">{{ user.date_joined|date:"d M Y" }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submission History -->
+    <div class="section-heading">
+        <span>Exam Form Submission History</span>
+        {% if submissions %}
+        <span style="font-size:0.75rem; font-weight:400; color:var(--text-muted);">{{ submission_count }} record(s) found</span>
+        {% endif %}
+    </div>
+
+    <div class="table-card">
+        {% if submissions %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Full Name</th>
+                    <th>Course</th>
+                    <th>Year</th>
+                    <th>Phone Number</th>
+                    <th>Submitted On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sub in submissions %}
+                <tr>
+                    <td class="serial-no">{{ forloop.counter }}</td>
+                    <td class="name-cell">{{ sub.full_name }}</td>
+                    <td><span class="badge badge-blue">{{ sub.course }}</span></td>
+                    <td><span class="badge badge-grey">{{ sub.get_year_display }}</span></td>
+                    <td>{{ sub.phone_number }}</td>
+                    <td class="date-cell">{{ sub.submitted_at|date:"d M Y, H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">&#128196;</div>
+            <p>No examination forms submitted yet.</p>
+            <a href="{% url 'exam_form' %}" class="btn btn-primary" id="empty-fill-form-btn">Fill Exam Form</a>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

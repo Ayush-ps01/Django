@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | University Exam Portal{% endblock %}
+
+{% block extra_styles %}
+<style>
+    body {
+        background: var(--bg-secondary);
+    }
+    .login-page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    /* Top bar */
+    .login-topbar {
+        background: var(--navy);
+        color: #fff;
+        text-align: center;
+        padding: 0.55rem 1rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.03em;
+    }
+    /* Portal header */
+    .login-header-bar {
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        padding: 1.2rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .header-logo-box {
+        width: 52px;
+        height: 52px;
+        background: var(--navy);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+    .header-portal-name {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--navy);
+        line-height: 1.2;
+    }
+    .header-portal-sub {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 0.1rem;
+    }
+
+    /* Login content area */
+    .login-content {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 2.5rem 1rem;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+    }
+    .login-info-col {
+        width: 320px;
+        padding-top: 0.5rem;
+    }
+    .info-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--primary);
+        display: inline-block;
+    }
+    .info-list {
+        list-style: none;
+        margin-top: 1rem;
+    }
+    .info-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.83rem;
+        color: var(--text-secondary);
+        line-height: 1.5;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--primary);
+        border-radius: 50%;
+        margin-top: 5px;
+        flex-shrink: 0;
+    }
+    .notice-box {
+        background: var(--primary-light);
+        border: 1px solid #bfdbfe;
+        border-left: 3px solid var(--primary);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1rem;
+        margin-top: 1.25rem;
+        font-size: 0.8rem;
+        color: var(--primary-dark);
+        line-height: 1.6;
+    }
+
+    /* Login form card */
+    .login-form-col {
+        width: 380px;
+    }
+    .login-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+    .login-card-header {
+        background: var(--navy);
+        color: #fff;
+        padding: 1.1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+    .login-card-header h2 {
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+    .login-card-header p {
+        font-size: 0.75rem;
+        opacity: 0.75;
+        margin-top: 0.1rem;
+    }
+    .login-card-body {
+        padding: 1.5rem;
+    }
+    .login-card-body .form-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text);
+    }
+    .login-credentials-note {
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.65rem 0.9rem;
+        font-size: 0.77rem;
+        color: var(--text-muted);
+        margin-top: 1rem;
+        line-height: 1.6;
+    }
+    .login-credentials-note strong { color: var(--text-secondary); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-page">
+    <!-- Top announcement bar -->
+    <div class="login-topbar">
+        University Examination Division &nbsp;|&nbsp; Academic Year 2024–2025
+    </div>
+
+    <!-- Portal branding header -->
+    <div class="login-header-bar">
+        <div class="header-logo-box">&#127979;</div>
+        <div>
+            <div class="header-portal-name">Online Examination Form Portal</div>
+            <div class="header-portal-sub">Students must login to fill and submit the examination form.</div>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="login-content">
+
+        <!-- Info column -->
+        <div class="login-info-col">
+            <div class="info-title">Portal Instructions</div>
+            <ul class="info-list">
+                <li><div class="info-dot"></div> Login using credentials provided by your administrator.</li>
+                <li><div class="info-dot"></div> Fill in all required fields in the examination form accurately.</li>
+                <li><div class="info-dot"></div> Verify your course and year before submitting.</li>
+                <li><div class="info-dot"></div> Form submitted successfully message will be shown upon completion.</li>
+                <li><div class="info-dot"></div> Contact the Examination Office for any issues.</li>
+            </ul>
+            <div class="notice-box">
+                <strong>Note:</strong> Your login credentials have been issued by the university administration. If you have not received them, please contact the Examination Office.
+            </div>
+        </div>
+
+        <!-- Login form column -->
+        <div class="login-form-col">
+            <div class="login-card">
+                <div class="login-card-header">
+                    <div>
+                        <h2>Student Login</h2>
+                        <p>Enter your credentials to access the portal</p>
+                    </div>
+                </div>
+                <div class="login-card-body">
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}" style="margin-bottom:1rem;">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+
+                    <form method="post" action="{% url 'login' %}" id="login-form">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label class="form-label" for="id_username">Username</label>
+                            <input
+                                type="text"
+                                id="id_username"
+                                name="username"
+                                class="form-input"
+                                placeholder="Enter your username"
+                                required
+                                autocomplete="username"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="id_password">Password</label>
+                            <input
+                                type="password"
+                                id="id_password"
+                                name="password"
+                                class="form-input"
+                                placeholder="Enter your password"
+                                required
+                                autocomplete="current-password"
+                            />
+                        </div>
+                        <div style="margin-top: 1.1rem;">
+                            <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-submit-btn">
+                                Login to Portal
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="login-credentials-note">
+                        <strong>Credentials:</strong> Use the username and password provided by your university administrator.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

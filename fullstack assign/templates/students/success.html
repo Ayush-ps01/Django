@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+
+{% block title %}Form Submitted | University Exam Portal{% endblock %}
+
+{% block extra_styles %}
+<style>
+    /* Sub-header */
+    .page-subheader {
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        padding: 0.75rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .breadcrumb { font-size: 0.78rem; color: var(--text-muted); }
+    .breadcrumb span { color: var(--text-secondary); font-weight: 500; }
+
+    .success-page-wrapper {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem;
+    }
+
+    /* Success banner */
+    .success-banner {
+        background: var(--success-light);
+        border: 1px solid #bbf7d0;
+        border-left: 4px solid var(--success);
+        border-radius: var(--radius);
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+        margin-bottom: 1.5rem;
+    }
+    .success-check-icon {
+        width: 36px;
+        height: 36px;
+        background: var(--success);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+    }
+    .success-banner-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #15803d;
+        margin-bottom: 0.25rem;
+    }
+    .success-banner-msg {
+        font-size: 0.82rem;
+        color: #166534;
+        line-height: 1.6;
+    }
+
+    /* Details card */
+    .details-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin-bottom: 1.25rem;
+    }
+    .details-card-header {
+        background: var(--bg-muted);
+        border-bottom: 1px solid var(--border);
+        padding: 0.6rem 1.25rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    .details-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .details-table tr {
+        border-bottom: 1px solid var(--border);
+    }
+    .details-table tr:last-child { border-bottom: none; }
+    .details-table td {
+        padding: 0.7rem 1.25rem;
+        font-size: 0.85rem;
+        vertical-align: top;
+    }
+    .details-table .detail-label {
+        width: 38%;
+        color: var(--text-muted);
+        font-weight: 500;
+        font-size: 0.8rem;
+    }
+    .details-table .detail-value {
+        color: var(--text);
+        font-weight: 500;
+    }
+
+    /* Reference number box */
+    .ref-box {
+        background: var(--primary-light);
+        border: 1px solid #bfdbfe;
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+    .ref-label {
+        font-size: 0.75rem;
+        color: var(--primary-dark);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .ref-number {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        font-family: 'Courier New', monospace;
+        letter-spacing: 0.05em;
+    }
+
+    /* Action buttons row */
+    .action-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-subheader">
+    <div class="breadcrumb">Home &rsaquo; Dashboard &rsaquo; <span>Submission Confirmation</span></div>
+    <div style="font-size:0.75rem; color:var(--text-muted);">Academic Year: 2024–2025</div>
+</div>
+
+<div class="success-page-wrapper">
+
+    <!-- Success Banner -->
+    <div class="success-banner">
+        <div class="success-check-icon">&#10003;</div>
+        <div>
+            <div class="success-banner-title">Form Submitted Successfully</div>
+            <div class="success-banner-msg">
+                Your examination form has been saved to the database. Please keep a record of your submission details below. You will be notified about further examination schedules by the university.
+            </div>
+        </div>
+    </div>
+
+    {% if submission %}
+    <!-- Reference Number -->
+    <div class="ref-box">
+        <span class="ref-label">Submission Reference No.</span>
+        <span class="ref-number">EXM-{{ submission.submitted_at|date:"Y" }}-{{ submission.id|stringformat:"04d" }}</span>
+    </div>
+
+    <!-- Submission Details -->
+    <div class="details-card">
+        <div class="details-card-header">Submitted Information</div>
+        <table class="details-table">
+            <tr>
+                <td class="detail-label">Full Name</td>
+                <td class="detail-value">{{ submission.full_name }}</td>
+            </tr>
+            <tr>
+                <td class="detail-label">Course</td>
+                <td class="detail-value">
+                    <span class="badge badge-blue">{{ submission.course }}</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="detail-label">Year of Study</td>
+                <td class="detail-value">{{ submission.get_year_display }}</td>
+            </tr>
+            <tr>
+                <td class="detail-label">Phone Number</td>
+                <td class="detail-value">{{ submission.phone_number }}</td>
+            </tr>
+            <tr>
+                <td class="detail-label">Residential Address</td>
+                <td class="detail-value">{{ submission.address }}</td>
+            </tr>
+            <tr>
+                <td class="detail-label">Submitted On</td>
+                <td class="detail-value">{{ submission.submitted_at|date:"d F Y, H:i" }}</td>
+            </tr>
+            <tr>
+                <td class="detail-label">Status</td>
+                <td class="detail-value">
+                    <span class="badge badge-green">Saved to Database</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% endif %}
+
+    <!-- Actions -->
+    <div class="action-row">
+        <a href="{% url 'dashboard' %}" class="btn btn-primary" id="success-dashboard-btn">Go to Dashboard</a>
+        <a href="{% url 'exam_form' %}" class="btn btn-outline" id="success-fill-another-btn">Submit Another Form</a>
+    </div>
+
+</div>
+{% endblock %}
